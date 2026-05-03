@@ -17,16 +17,16 @@ class FactorConstructions(PortfolioConstruction):
         self.get_benchmark_lows()
 
         if self.market == 'europe':
-            self.factors = "Europe_5_Factors_Daily.csv"
-            self.carhart_momentum = "Europe_MOM_Factor_Daily.csv"
+            self.factors = "factors_data/Europe_5_Factors_Daily.csv"
+            self.carhart_momentum = "factors_data/Europe_MOM_Factor_Daily.csv"
 
         elif self.market == 'america':
-            self.factors = "North_America_5_Factors_Daily.csv"
-            self.carhart_momentum = "North_America_MOM_Factor_Daily.csv"
+            self.factors = "factors_data/North_America_5_Factors_Daily.csv"
+            self.carhart_momentum = "factors_data/North_America_MOM_Factor_Daily.csv"
 
         elif self.market == 'japan':
-            self.factors = "Japan_5_Factors_Daily.csv"
-            self.carhart_momentum = "Japan_MOM_Factor_Daily.csv"
+            self.factors = "factors_data/Japan_5_Factors_Daily.csv"
+            self.carhart_momentum = "factors_data/Japan_MOM_Factor_Daily.csv"
 
         else:
             AttributeError('for which market do you need FF factors?')

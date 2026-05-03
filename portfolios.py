@@ -157,10 +157,15 @@ class LowVolMomentum(PortfolioConstruction):
 
 
 if __name__ == '__main__':
-    ew = EquallyWeighted()
+    # ew = EquallyWeighted()
     # rm = ReturnMomentum()
     # lv = LowVolMomentum()
 
+    # with pd.option_context('display.max_rows', None, 'display.max_columns', None):
+    ew = EquallyWeighted()
     ew.compute_levels()
+    print('hey')
+    print('hello')
+    print(ew.component_volatilities)
 
 

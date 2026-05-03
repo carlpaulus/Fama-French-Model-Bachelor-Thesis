@@ -1,5 +1,6 @@
 import pandas as pd
 from factors import Combinations
+from pathlib import Path
 
 from portfolios import EquallyWeighted, ReturnMomentum, LowVolMomentum
 from dataclasses import dataclass
@@ -34,9 +35,10 @@ class LinearEstimator(Combinations):
             return _obj
 
         def to_csv(self, file_name: str):
-            path = "/Users/carlpaulus/OneDrive - EDHEC/Documents/travail/EDHEC/Cours BBA/BBA4/Mémoire/Regression results/"
+            output_dir = Path("regression_results")
+            output_dir.mkdir(parents=True, exist_ok=True)
             to_export = {key: value for key, value in vars(self).items() if key != "result"}
-            pd.DataFrame(to_export).to_csv(path + file_name + ".csv")
+            pd.DataFrame(to_export).to_csv(output_dir / f"{file_name}.csv", index=False)
 
         def print(self):
             try:
